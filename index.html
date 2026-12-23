@@ -266,7 +266,7 @@ function swapTransfer(){$('toAcc').textContent=$('toAcc').textContent==='Options
 function setTrPct(p){$('trAmount').value=(balance[mode]*p/100).toFixed(2)}
 function doTransfer(){let a=parseFloat($('trAmount').value||0);$('trMsg').textContent=a?'Transfer of $'+a.toFixed(2)+' requested (demo). Deposit funds to complete.':'Enter amount first'}
 function openDeposit(m){m=m||'Deposit';if(m.toLowerCase().includes('mpesa')||m.toLowerCase().includes('m-pesa')){closeAll();$('depMethod').textContent='M-PESA';show('sDeposit')}else alert(m+' is unavailable.\n\nOnly M-PESA deposit is available for now.')}
-functionopenDepositMenu(){openDeposit('M-Pesa');return;closeAll();$('ovDepositMenu').classList.add('open')}
+function openDepositMenu(){openDeposit('M-Pesa');return;closeAll();$('ovDepositMenu').classList.add('open')}
 function doDeposit(){let a=parseFloat($('depAmt').value||0),p=$('depPhone').value.trim();if(!a){$('depMsg').textContent='Enter amount';return}if(!p){$('depMsg').textContent='Enter M-PESA phone number';return}balance[mode]+=a;updateBal();$('depMsg').textContent='M-PESA request sent to '+p+' for $'+a.toFixed(2)+'. Check your phone to complete. (demo) New balance: '+fmt(balance[mode])+' USD'}
 function setCrypto(sym,btn){document.querySelectorAll('#sEx .pill').forEach(b=>b.classList.remove('on'));btn.classList.add('on');$('cryptoPair').textContent='LTC/'+sym}
 function setPct(p){$('cryptoAmt').value=(p/100).toFixed(2)}
