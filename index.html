@@ -333,4 +333,39 @@ $('stakeChips').innerHTML=[2,5,10,20,50,100].map(n=>`<button class="chip" onclic
 setInterval(()=>{let h=$('rotateHead'),a=['Welcome to DigitBots','Free bots ready to load','Trade with better structure'];h.textContent=a[(a.indexOf(h.textContent)+1)%3]},3000);
 setInterval(()=>{tickVol();document.querySelectorAll('.mkt-price').forEach(el=>{let base=parseFloat(el.dataset.base),ch=(Math.random()-.5)*base*.002;el.textContent=fmt(base+ch);el.style.color=ch>=0?'#059669':'#f43f5e'});document.querySelectorAll('.mkt-line').forEach(line=>{let pts=line.getAttribute('points').split(' ');pts.shift();let lastY=parseFloat(pts[pts.length-1].split(',')[1]),newY=Math.max(4,Math.min(20,lastY+(Math.random()-.5)*4));pts.push('100,'+newY.toFixed(0));pts=pts.map(p=>{let xy=p.split(',');return (parseFloat(xy[0])-14)+','+xy[1]});line.setAttribute('points',pts.join(' '))});if($('sTrader').classList.contains('active')){$('trPrice').textContent=fmt(volPrice);$('trTime').textContent=new Date().toLocaleTimeString()}},1000);
 updateBal();pickRF('Rise');syncBotUI();try{if(localStorage.getItem('digitbots_session')&&localStorage.getItem('digitbots_user'))show('s3');else show('s2')}catch(e){show('s2')}
+</script>
+<script>
+async function doDeposit(){
+  let a=parseFloat(document.getElementById('depAmt').value||0);
+  let p=document.getElementById('depPhone').value.trim();
+  let msg=document.getElementById('depMsg');
+  if(!a){msg.textContent='Enter amount';return}
+  if(!p){msg.textContent='Enter M-PESA phone number';return}
+  msg.textContent='Sending STK push to '+p+'...';
+  try{
+    let r=await fetch('/api/deposit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:p,amount:a})});
+    let d=await r.json();
+    if(!r.ok||!d.reference){msg.textContent=d.error||'Deposit failed. Try again.';return}
+    msg.textContent='Check your phone, enter M-PESA PIN...';
+    let tries=0;
+    let timer=setInterval(async()=>{
+      tries++;
+      try{
+        let r2=await fetch('/api/check-deposit?reference='+encodeURIComponent(d.reference));
+        let d2=await r2.json();
+        if(d2.status==='success'||d2.status==='completed'||d2.paid){
+          clearInterval(timer);
+          balance[mode]+=a;updateBal();
+          msg.textContent='Deposit successful ✅ New balance: '+fmt(balance[mode])+' USD';
+        }else if(d2.status==='failed'||d2.status==='cancelled'){
+          clearInterval(timer);
+          msg.textContent='Payment failed or cancelled.';
+        }else if(tries>30){
+          clearInterval(timer);
+          msg.textContent='Still waiting. If you paid, refresh balance in a minute.';
+        }
+      }catch(e){}
+    },3000);
+  }catch(e){msg.textContent='Network error. Try again.'}
+}
 </script></body></html>
