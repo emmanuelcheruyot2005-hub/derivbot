@@ -107,12 +107,9 @@ label{display:block;font-weight:600;margin:22px 0 8px}input,select{width:100%;pa
 .deriv-bot-card{margin:0 0 12px;text-align:left;padding:16px;cursor:pointer}
 .deriv-bot-card .bot-ava{margin:0}
 .deriv-bot-card p{padding:0}
-.chev{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:6px;vertical-align:2px;transition:.2s}
+  .chev{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:6px;vertical-align:2px;transition:.2s}
 .chev.up{transform:rotate(225deg)}
-</style>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-</head><body>
+</style></head><body>
 <div id="askBar" style="display:none;position:fixed;right:16px;bottom:92px;z-index:150"><div onclick="openAmy()" title="Ask Assistant" style="width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#6ec6ff,#1565ff 65%,#0a2a8a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;box-shadow:0 8px 20px rgba(21,101,255,.45);cursor:pointer">✦ AI</div></div>
 <div id="s1" class="screen" style="background:#071009;padding:0;overflow:hidden"><div style="background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;min-height:100vh;padding:14px 16px;position:relative">
 <div style="text-align:center;padding:70px 0 10px"><div style="width:110px;height:110px;border-radius:50%;margin:auto;background:#0a1a12;border:1px solid #1e3a2a;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 40px rgba(0,200,100,.25)"><div style="position:absolute;inset:-6px;border-radius:50%;border:2px solid transparent;border-top:3px solid #ffd700;border-right:3px solid #00d07a;transform:rotate(-20deg)"></div><div style="display:flex;gap:4px;align-items:center;position:absolute"><div style="width:8px;height:22px;background:#00d07a;border-radius:2px"></div><div style="width:8px;height:16px;background:#f43f5e;border-radius:2px"></div><div style="width:8px;height:26px;background:#00d07a;border-radius:2px"></div><div style="width:8px;height:20px;background:#00d07a;border-radius:2px"></div></div></div><div style="font-size:30px;font-weight:800;color:#fff;margin-top:18px">Best <span style="color:#059669">Trading Bots</span></div><div style="color:#8aa99a;font-size:11px;letter-spacing:4px;margin-top:8px">— DIGITBOTS.SITE —</div></div>
@@ -144,7 +141,7 @@ label{display:block;font-weight:600;margin:22px 0 8px}input,select{width:100%;pa
   <div onclick="if(confirm('Log out?')){localStorage.clear();location.reload()}" style="padding:14px;color:#ff5252">↪ Log Out</div>
 </div>
 <div style="margin-top:18px;color:#ccc;font-size:14px">Total trading value</div><div style="font-size:28px;font-weight:800"><span id="balMain">0.00 USD</span> <span id="refreshIcon" class="refresh-spin" style="font-size:20px;cursor:pointer" onclick="refreshBal()">↻</span></div><div style="color:#aaa;font-size:13px" id="balUpdated">Updated just now</div>
-<div style="display:flex;justify-content:space-around;margin-top:18px;text-align:center"><div onclick="openTrader('Volatility 100 (1s) Index')"><div style="width:52px;height:52px;background:#f43f5e;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-5 4 4 7-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M14 8h5v5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="margin-top:6px;font-size:14px">Trade</div></div><div onclick="openTransfer()"><div style="width:52px;height:52px;border:1.5px solid #fff;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff">⇄</div><div style="margin-top:6px;font-size:14px" id="transferLabel">Transfer</div></div><div onclick="openDepositMenu()"><div style="width:52px;height:52px;background:#059669;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;font-weight:900">+</div><div style="margin-top:6px;font-size:14px">Deposit</div></div><div onclick="openWithdraw()"><div style="width:52px;height:52px;background:#7b2ff7;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:900">↑</div><div style="margin-top:6px;font-size:14px">Withdraw</div></div></div></div>
+<div style="display:flex;justify-content:space-around;margin-top:18px;text-align:center"><div onclick="openTrader('Volatility 100 (1s) Index')"><div style="width:52px;height:52px;background:#f43f5e;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-5 4 4 7-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M14 8h5v5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="margin-top:6px;font-size:14px">Trade</div></div><div onclick="openTransfer()"><div style="width:52px;height:52px;border:1.5px solid #fff;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff">⇄</div><div style="margin-top:6px;font-size:14px" id="transferLabel">Transfer</div></div><div onclick="openDepositMenu()"><div style="width:52px;height:52px;background:#059669;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;font-weight:900">+</div><div style="margin-top:6px;font-size:14px">Deposit</div></div><div onclick="openTransfer()"><div style="width:52px;height:52px;background:#7b2ff7;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:900">↑</div><div style="margin-top:6px;font-size:14px">Withdraw</div></div></div></div>
 <div style="padding:18px 16px 0;display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">Most traded markets</b><span style="font-size:13px;font-weight:600;cursor:pointer" onclick="openAllMarkets()">View all →</span></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px" id="mktGrid"></div>
 <div style="margin:4px 16px;background:#f5f5f5;border-radius:16px;padding:14px;cursor:pointer" onclick="openTrader('Volatility 75 (1s) Index')"><div><span class="candle"><i style="height:6px;background:#059669"></i><i style="height:10px;background:#f43f5e"></i><i style="height:8px;background:#059669"></i></span><span class="mkt-badge">75 1s</span></div><p style="font-size:14px;margin:10px 0">Volatility 75 (1s) Index</p><b class="mkt-price" data-base="3061.11" style="font-size:20px">3,061.11</b><svg width="100%" height="24" viewBox="0 0 100 24" style="margin-top:8px"><polyline class="mkt-line" points="0,10 15,12 30,11 45,14 60,12 75,15 100,16" fill="none" stroke="#f43f5e"/></svg><div style="margin-top:4px;color:#f43f5e;font-size:13px">-0.04% <span style="color:#888">(5m)</span></div></div>
@@ -192,7 +189,7 @@ label{display:block;font-weight:600;margin:22px 0 8px}input,select{width:100%;pa
 <div style="padding:16px"><b>Buy &amp; sell crypto</b><div style="display:flex;gap:8px;margin-top:10px;overflow-x:auto" id="cryptoPills"></div><div style="background:#f5f5f5;border-radius:14px;padding:14px;margin-top:12px"><b id="cryptoPair">LTC/ETH</b><p style="color:#888;font-size:13px">0.02825 (1.12%)</p><p style="font-size:13px;margin-top:8px">ETH Spot balance &nbsp; 0.00000000</p><label>Amount</label><input id="cryptoAmt" placeholder="0.00"><div style="display:flex;gap:8px;margin-top:8px"><button class="chip" onclick="setPct(25)">25%</button><button class="chip" onclick="setPct(50)">50%</button><button class="chip" onclick="setPct(75)">75%</button><button class="chip" onclick="setPct(100)">100%</button></div><button class="btnr" onclick="alert('Crypto order placed (demo)')">Buy</button></div></div>
 <div style="padding:0 16px"><b>Markets</b><div style="display:flex;gap:14px;color:#888;font-size:13px;margin:10px 0"><b style="color:#111">Trending</b><span>Gainers</span><span>Losers</span></div><div id="cryptoRows"></div><div style="text-align:center;color:#888;margin-top:10px;cursor:pointer" onclick="openAllMarkets()">View more ›</div></div></div>
 <div id="sPort" class="screen" style="padding-bottom:100px"><div style="padding:14px 16px;display:flex;gap:14px;font-size:14px"><b>Overview</b><span style="color:#888">Wallet</span><span style="color:#888">Partners</span><span style="color:#888">Trading</span><span style="color:#888">P2P</span></div>
-<div style="background:#111;color:#fff;padding:16px;border-radius:0 0 20px 20px"><div style="color:#aaa;font-size:13px">Estimated total value</div><b style="font-size:24px"><span class="balTxt">0.00 USD</span> <span id="refreshIcon2" class="refresh-spin" style="font-size:20px;cursor:pointer" onclick="refreshBal()">↻</span></b><div style="color:#aaa;font-size:12px" id="portUpdated">Updated just now</div><div style="display:flex;gap:24px;margin-top:14px;text-align:center"><div onclick="openDepositMenu()"><div style="width:48px;height:48px;background:#f43f5e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">+</div><div style="font-size:13px;margin-top:4px">Deposit</div></div><div onclick="openTransfer()"><div style="width:48px;height:48px;border:1.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">⇄</div><div style="font-size:13px;margin-top:4px">Transfer</div></div><div onclick="openWithdraw()"><div style="width:48px;height:48px;border:1.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">↑</div><div style="font-size:13px;margin-top:4px">Withdraw</div></div></div></div>
+<div style="background:#111;color:#fff;padding:16px;border-radius:0 0 20px 20px"><div style="color:#aaa;font-size:13px">Estimated total value</div><b style="font-size:24px"><span class="balTxt">0.00 USD</span> <span id="refreshIcon2" class="refresh-spin" style="font-size:20px;cursor:pointer" onclick="refreshBal()">↻</span></b><div style="color:#aaa;font-size:12px" id="portUpdated">Updated just now</div><div style="display:flex;gap:24px;margin-top:14px;text-align:center"><div onclick="openDepositMenu()"><div style="width:48px;height:48px;background:#f43f5e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">+</div><div style="font-size:13px;margin-top:4px">Deposit</div></div><div onclick="openTransfer()"><div style="width:48px;height:48px;border:1.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">⇄</div><div style="font-size:13px;margin-top:4px">Transfer</div></div><div onclick="openTransfer()"><div style="width:48px;height:48px;border:1.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">↑</div><div style="font-size:13px;margin-top:4px">Withdraw</div></div></div></div>
 <div style="padding:16px"><b>Make your first deposit</b><p style="color:#666;font-size:13px">Deposit in crypto or your local currency, instantly.</p><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px"><button class="chip" onclick="openDeposit('Mobile Money')">Mobile Money</button><button class="chip" onclick="openDeposit('Payment Agent')">Payment Agent</button><button class="chip" onclick="openDeposit('M-PESA')">M-PESA ✅</button></div>
 <p style="margin-top:16px;font-weight:700">Other payment methods</p><div class="row" onclick="openDeposit('USD')"><span>💲 USD<br><small style="color:#888">Fund via bank, card, e-wallet, and crypto</small></span><span>›</span></div><div class="row" onclick="openDeposit('Crypto')"><span>🪙 Crypto<br><small style="color:#888">Quickly fund your account with USDT, USDC</small></span><span>›</span></div>
 <p style="margin-top:16px;font-weight:700">Trading</p><div class="row" onclick="openTrader('Volatility 100 (1s) Index')"><span>🔴 Options</span><b class="balTxt">0.00 USD</b></div><div class="row" onclick="show('sCFDs')"><span>🔵 Standard</span><b class="balTxt">0.00 USD</b></div><div class="row" onclick="show('sEx')"><span>🔴 Deriv Exchange</span><b>0.00 USDT</b></div><p style="color:#888;font-size:13px;margin-top:10px">View all transactions ›</p></div></div>
@@ -218,62 +215,6 @@ label{display:block;font-weight:600;margin:22px 0 8px}input,select{width:100%;pa
 const $=id=>document.getElementById(id);
 const ADMIN={payoutPct:33,demoWinRate:0.80,realWinRate:0.80},PAYOUT_MULT=1+ADMIN.payoutPct/100;
 let mode='Real',hiddenBal=false,hidden=false,balance={Real:0,Demo:10000},rf='Rise',dur=5,stake=2,curMarket='Volatility 100 (1s) Index',tradeSeq=0,botSeq=0,botTrades=[],volPrice=2335.42,authTab='email';
-let FB=null,FB_SETTINGS={},savedUser=null,currentUser='';
-try{
-  if(typeof firebase!=='undefined'&&firebase.apps&&!firebase.apps.length){
-    firebase.initializeApp({apiKey:"AIzaSyCJy_RVo3SH7qVG-aWITGwmc3r2mV3Dwhg",authDomain:"maliwaves.firebaseapp.com",databaseURL:"https://maliwaves-default-rtdb.firebaseio.com",projectId:"maliwaves",storageBucket:"maliwaves.firebasestorage.app",messagingSenderId:"825789262065",appId:"1:825789262065:web:3f8d87354b4ae02218e150"});
-  }
-  if(typeof firebase!=='undefined'){
-    FB=firebase.database();
-    FB.ref('settings').on('value',s=>{if(s.val())FB_SETTINGS=s.val();});
-  }
-}catch(e){console.log('FB off',e);}
-function fbUserKey(){
-  let raw=(currentUser||(savedUser&&savedUser.contact)||localStorage.getItem('digitbots_session')||'derivbot_user').toString();
-  return raw.replace(/[.#$/\[\]]/g,'_');
-}
-function getUserEmail(){
-  if(savedUser&&savedUser.email)return savedUser.email;
-  let s=localStorage.getItem('digitbots_session')||'';
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)?s:'';
-}
-function fbPushWithdraw(amt,method,phone){
-  if(!FB)return null;
-  try{
-    let uid=fbUserKey();
-    let data={
-      username:currentUser||uid,
-      phone:phone||'',
-      contact:(savedUser&&savedUser.contact)||phone||uid,
-      email:getUserEmail(),
-      uid:uid,
-      amount:amt,
-      status:'sent_to_apk',
-      method:method||'M-PESA',
-      brand:'Derivhub ltd',
-      company:'Derivhub ltd',
-      appName:'Derivhub ltd',
-      time:Date.now(),
-      ref:'W'+Date.now(),
-      to:'linked_apk',
-      test:true
-    };
-    let ref=FB.ref('withdraws').push(data);
-    try{FB.ref('apkMessages').push(data);}catch(e){}
-    try{FB.ref('apkMessages/'+uid).push(data);}catch(e){}
-    return ref.key;
-  }catch(e){return null;}
-}
-function openWithdraw(){
-  let amtStr=prompt('Enter withdrawal amount (USD):','10');
-  if(amtStr===null)return;
-  let amt=parseFloat(amtStr);
-  if(!amt||amt<=0){alert('Enter a valid amount');return}
-  let phone=prompt('Enter M-PESA / payout phone:',localStorage.getItem('profPhone')||'0712345678');
-  if(phone===null)return;
-  let key=fbPushWithdraw(amt,'M-PESA',phone.trim());
-  alert(key?'Withdrawal sent to APK ('+key+') under Derivhub ltd.':'Firebase not connected; check console.');
-}
 const markets=['Volatility 100 (1s) Index','Volatility 10 (1s) Index','Volatility 15 (1s) Index','Volatility 25 (1s) Index','Volatility 30 (1s) Index','Volatility 50 (1s) Index','Volatility 75 (1s) Index','Volatility 90 (1s) Index','Crash 100 Index','Crash 300 Index','Crash 500 Index','Boom 100 Index','Boom 300 Index','Boom 500 Index','Jump 10 Index','Jump 25 Index','Jump 50 Index','Jump 75 Index','Jump 100 Index','Bull Market Index','Bear Market Index','Step 100 Index','Step 300 Index','AUD Basket','EUR Basket','GBP Basket','USD Basket','Gold Basket'];
 const COUNTRIES="🇦🇫 Afghanistan|🇦🇱 Albania|🇩🇿 Algeria|🇦🇩 Andorra|🇦🇴 Angola|🇦🇬 Antigua and Barbuda|🇦🇷 Argentina|🇦🇲 Armenia|🇦🇺 Australia|🇦🇹 Austria|🇦🇿 Azerbaijan|🇧🇸 Bahamas|🇧🇭 Bahrain|🇧🇩 Bangladesh|🇧🇧 Barbados|🇧🇾 Belarus|🇧🇪 Belgium|🇧🇿 Belize|🇧🇯 Benin|🇧🇹 Bhutan|🇧🇴 Bolivia|🇧🇦 Bosnia and Herzegovina|🇧🇼 Botswana|🇧🇷 Brazil|🇧🇳 Brunei|🇧🇬 Bulgaria|🇧🇫 Burkina Faso|🇧🇮 Burundi|🇰🇭 Cambodia|🇨🇲 Cameroon|🇨🇦 Canada|🇨🇻 Cape Verde|🇨🇫 Central African Republic|🇹🇩 Chad|🇨🇱 Chile|🇨🇳 China|🇨🇴 Colombia|🇰🇲 Comoros|🇨🇬 Congo|🇨🇷 Costa Rica|🇭🇷 Croatia|🇨🇺 Cuba|🇨🇾 Cyprus|🇨🇿 Czech Republic|🇩🇰 Denmark|🇩🇯 Djibouti|🇩🇲 Dominica|🇩🇴 Dominican Republic|🇪🇨 Ecuador|🇪🇬 Egypt|🇸🇻 El Salvador|🇬🇶 Equatorial Guinea|🇪🇷 Eritrea|🇪🇪 Estonia|🇸🇿 Eswatini|🇪🇹 Ethiopia|🇫🇯 Fiji|🇫🇮 Finland|🇫🇷 France|🇬🇦 Gabon|🇬🇲 Gambia|🇬🇪 Georgia|🇩🇪 Germany|🇬🇭 Ghana|🇬🇷 Greece|🇬🇩 Grenada|🇬🇹 Guatemala|🇬🇳 Guinea|🇬🇼 Guinea-Bissau|🇬🇾 Guyana|🇭🇹 Haiti|🇭🇳 Honduras|🇭🇺 Hungary|🇮🇸 Iceland|🇮🇳 India|🇮🇩 Indonesia|🇮🇷 Iran|🇮🇶 Iraq|🇮🇪 Ireland|🇮🇱 Israel|🇮🇹 Italy|🇯🇲 Jamaica|🇯🇵 Japan|🇯🇴 Jordan|🇰🇿 Kazakhstan|🇰🇪 Kenya|🇰🇮 Kiribati|🇰🇼 Kuwait|🇰🇬 Kyrgyzstan|🇱🇦 Laos|🇱🇻 Latvia|🇱🇧 Lebanon|🇱🇸 Lesotho|🇱🇷 Liberia|🇱🇾 Libya|🇱🇮 Liechtenstein|🇱🇹 Lithuania|🇱🇺 Luxembourg|🇲🇬 Madagascar|🇲🇼 Malawi|🇲🇾 Malaysia|🇲🇻 Maldives|🇲🇱 Mali|🇲🇹 Malta|🇲🇭 Marshall Islands|🇲🇷 Mauritania|🇲🇺 Mauritius|🇲🇽 Mexico|🇫🇲 Micronesia|🇲🇩 Moldova|🇲🇨 Monaco|🇲🇳 Mongolia|🇲🇪 Montenegro|🇲🇦 Morocco|🇲🇿 Mozambique|🇲🇲 Myanmar|🇳🇦 Namibia|🇳🇷 Nauru|🇳🇵 Nepal|🇳🇱 Netherlands|🇳🇿 New Zealand|🇳🇮 Nicaragua|🇳🇪 Niger|🇳🇬 Nigeria|🇰🇵 North Korea|🇲🇰 North Macedonia|🇳🇴 Norway|🇴🇲 Oman|🇵🇰 Pakistan|🇵🇼 Palau|🇵🇸 Palestine|🇵🇦 Panama|🇵🇬 Papua New Guinea|🇵🇾 Paraguay|🇵🇪 Peru|🇵🇭 Philippines|🇵🇱 Poland|🇵🇹 Portugal|🇶🇦 Qatar|🇷🇴 Romania|🇷🇺 Russia|🇷🇼 Rwanda|🇰🇳 Saint Kitts and Nevis|🇱🇨 Saint Lucia|🇻🇨 Saint Vincent|🇼🇸 Samoa|🇸🇲 San Marino|🇸🇹 Sao Tome and Principe|🇸🇦 Saudi Arabia|🇸🇳 Senegal|🇷🇸 Serbia|🇸🇨 Seychelles|🇸🇱 Sierra Leone|🇸🇬 Singapore|🇸🇰 Slovakia|🇸🇮 Slovenia|🇸🇧 Solomon Islands|🇸🇴 Somalia|🇿🇦 South Africa|🇸🇸 South Sudan|🇪🇸 Spain|🇱🇰 Sri Lanka|🇸🇩 Sudan|🇸🇷 Suriname|🇸🇪 Sweden|🇨🇭 Switzerland|🇸🇾 Syria|🇹🇼 Taiwan|🇹🇯 Tajikistan|🇹🇿 Tanzania|🇹🇭 Thailand|🇹🇬 Togo|🇹🇴 Tonga|🇹🇹 Trinidad and Tobago|🇹🇳 Tunisia|🇹🇷 Turkey|🇹🇲 Turkmenistan|🇹🇻 Tuvalu|🇺🇬 Uganda|🇺🇦 Ukraine|🇦🇪 United Arab Emirates|🇬🇧 United Kingdom|🇺🇸 United States|🇺🇾 Uruguay|🇺🇿 Uzbekistan|🇻🇺 Vanuatu|🇻🇦 Vatican City|🇻🇪 Venezuela|🇻🇳 Vietnam|🇾🇪 Yemen|🇿🇲 Zambia|🇿🇼 Zimbabwe".split('|');
 function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
