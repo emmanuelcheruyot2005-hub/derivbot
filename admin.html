@@ -7,7 +7,7 @@
 <h2>👑 Admin - derivbot.pro <span class="pill derib">Derivhub ltd</span></h2>
 <div id="loginBox" class="card">
 <h3>🔐 Admin Login</h3>
-<input id="adminEmail" type="email" placeholder="admin@maliwaves.com" style="width:90%">
+<input id="adminEmail" type="email" placeholder="admin@derivbot.pro" style="width:90%">
 <input id="adminPass" type="password" placeholder="Admin Password" style="width:90%"><br>
 <button onclick="adminLogin()">Login as Admin</button>
 <p id="loginMsg" style="color:#fca5a5;font-size:13px;"></p>
@@ -51,17 +51,17 @@ Multiplier (1-5) <input id="multiplier" type="number" value="1" min="1" max="5" 
 </div>
 </div>
 <script>
-const ADMIN_UID = "72kSCHJOnzgQzoFcNQ291WkJeJ42";
+const ADMIN_UID = "BlQKIj6pfJXmO2dMGMNn52feEW02";
 const PROVIDER_LABEL = "Derivhub ltd";
 const firebaseConfig = {
-  apiKey: "AIzaSyCJy_RVo3SH7qVG-aWITGwmc3r2mV3Dwhg",
-  authDomain: "maliwaves.firebaseapp.com",
-  databaseURL: "https://maliwaves-default-rtdb.firebaseio.com",
-  projectId: "maliwaves",
-  storageBucket: "maliwaves.firebasestorage.app",
-  messagingSenderId: "825789262065",
-  appId: "1:825789262065:web:3f8d87354b4ae02218e150",
-  measurementId: "G-RED583VY3E"
+  apiKey: "AIzaSyCJbMqK_NxD7cK4HS-bcOKnFtLdh_E40fI",
+  authDomain: "derivbot-pro.firebaseapp.com",
+  databaseURL: "https://derivbot-pro-default-rtdb.firebaseio.com",
+  projectId: "derivbot-pro",
+  storageBucket: "derivbot-pro.firebasestorage.app",
+  messagingSenderId: "971336082835",
+  appId: "1:971336082835:web:139e2938f9c8776590f466",
+  measurementId: "G-2Q0CJYBQZ4"
 };
 firebase.initializeApp(firebaseConfig); const db=firebase.database(); const auth=firebase.auth();
 let isAdmin = false;
